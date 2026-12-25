@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Vilmer Dahlqvist – Uppsala. Nätverk, Linux-drift och bygganteckningar.">
+  <title>Vilmer Dahlqvist – Nätverk, drift &amp; build notes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Huvudnavigering">
+      <a class="brand" href="/">vdahlqvist.se</a>
+      <ul class="nav-links">
+        <li><a href="/blogg/">Build notes</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="innehall">
+    <section class="hero" aria-labelledby="hero-rubrik">
+      <p class="eyebrow">Uppsala · IT-support, drift &amp; nätverk</p>
+      <h1 id="hero-rubrik">Vilmer Dahlqvist</h1>
+      <p class="lead">
+        Bygger, driftar och dokumenterar egna system inom nätverk, Linux och
+        virtualisering. Siktar på roller inom IT-support, NOC eller junior drift
+        och läser parallellt mot CCNA 200-301 v2.0.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/blogg/">Läs build notes</a>
+        <a class="btn btn-secondary" href="#kontakt">Ta kontakt</a>
+      </div>
+    </section>
+
+    <section id="senaste" class="section" aria-labelledby="senaste-rubrik">
+      <div class="section-head">
+        <h2 id="senaste-rubrik">Senaste inläggen</h2>
+        <a href="/blogg/">Alla inlägg →</a>
+      </div>
+
+      <ul class="latest-list">
+        {% for post in collections.posts | reverse %}
+          {% if loop.index <= 3 %}
+            {% set topics = post.data.tags | topicTags %}
+            <li class="latest-item">
+              <article>
+                <div class="latest-meta">
+                  <time datetime="{{ post.date.toISOString().slice(0, 10) }}">{{ post.date.toISOString().slice(0, 10) }}</time>
+                </div>
+                <h3>
+                  <a href="{{ post.url }}">{{ post.data.title }}</a>
+                </h3>
+                {% if post.data.summary %}
+                  <p class="latest-summary">{{ post.data.summary }}</p>
+                {% endif %}
+                {% if topics.length %}
+                  <ul class="tags" aria-label="Ämnen">
+                    {% for tag in topics %}
+                      <li>{{ tag }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </article>
+            </li>
+          {% endif %}
+        {% else %}
+          <li class="latest-empty">Inga publicerade inlägg ännu.</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="kontakt" class="section" aria-labelledby="kontakt-rubrik">
+      <h2 id="kontakt-rubrik">Kontakt</h2>
+      <p>
+        Vill du höra av dig om roller inom IT-support, drift eller nätverk –
+        eller bara snacka homelab? Skicka gärna ett mejl.
+      </p>
+      <ul class="contact-list">
+        <li>
+          <strong>E-post:</strong>
+          <a href="mailto:kontakt@vdahlqvist.se">kontakt@vdahlqvist.se</a>
+        </li>
+        <li>
+          <strong>Plats:</strong> Uppsala
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Vilmer Dahlqvist · Handkodad HTML/CSS &amp; Eleventy · Driftsatt på Cloudflare.</p>
+  </footer>
+</body>
+</html>
