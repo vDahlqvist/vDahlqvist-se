@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} – Vilmer Dahlqvist</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav><a href="/">Start</a> · <a href="/blogg/">Build notes</a></nav>
+    <h1>{{ title }}</h1>
+    <p><time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date.toISOString().slice(0, 10) }}</time></p>
+  </header>
+  <main>
+    {{ content | safe }}
+  </main>
+</body>
+</html>

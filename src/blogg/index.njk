@@ -1,0 +1,30 @@
+---
+title: Build notes
+---
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} – Vilmer Dahlqvist</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav><a href="/">← Start</a></nav>
+    <h1>Build notes</h1>
+  </header>
+  <main>
+    <ul>
+      {% for post in collections.posts | reverse %}
+        <li>
+          <a href="{{ post.url }}">{{ post.data.title }}</a>
+          <small>({{ post.date.toISOString().slice(0, 10) }})</small>
+        </li>
+      {% else %}
+        <li>Inga publicerade inlägg ännu.</li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
