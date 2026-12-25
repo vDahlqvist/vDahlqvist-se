@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# Advertise light/dark support so browser chrome and form controls match CSS color modes #}
+  <meta name="color-scheme" content="light dark">
+  {% set metaDescription = description or summary %}
+  {% if metaDescription %}
+    <meta name="description" content="{{ metaDescription }}">
+  {% endif %}
+  <title>{% if pageTitle %}{{ pageTitle }}{% elif title %}{{ title }} – Vilmer Dahlqvist{% else %}Vilmer Dahlqvist{% endif %}</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Hoppa till innehållet</a>
+
+  {# Shared navigation; contact anchor stays in-page on "/" and links back to "/#contact" from subpages #}
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Huvudnavigering">
+      <a class="brand" href="/">vdahlqvist.se</a>
+      <ul class="nav-links">
+        <li><a href="/blogg/"{% if page.url == "/blogg/" %} aria-current="page"{% endif %}>Build notes</a></li>
+        <li><a href="{% if page.url == "/" %}#contact{% else %}/#contact{% endif %}">Kontakt</a></li>
+        <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>Om mig</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <p>Vilmer Dahlqvist · Handkodad HTML/CSS &amp; Eleventy · Driftsatt på Cloudflare.</p>
+  </footer>
+</body>
+</html>

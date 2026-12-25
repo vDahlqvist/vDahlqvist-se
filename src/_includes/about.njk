@@ -1,42 +1,14 @@
-<!doctype html>
-<html lang="sv">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  {% if description %}
-  <meta name="description" content="{{ description }}">
-  {% endif %}
-  <title>{{ title }} – Vilmer Dahlqvist</title>
-  <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
-
-  <header class="site-header">
-    <nav class="site-nav" aria-label="Huvudnavigering">
-      <a class="brand" href="/">vdahlqvist.se</a>
-      <ul class="nav-links">
-        <li><a href="/about/" aria-current="page">Om mig</a></li>
-        <li><a href="/blogg/">Build notes</a></li>
-        <li><a href="/#kontakt">Kontakt</a></li>
-      </ul>
-    </nav>
+---
+layout: base.njk
+---
+{# Standalone prose page layout (used by src/about.md) #}
+<article>
+  <header class="article-header">
+    <h1>{{ title }}</h1>
+    {% if lead %}
+      <p class="lead">{{ lead }}</p>
+    {% endif %}
   </header>
 
-  <main id="innehall">
-    <article>
-      <h1>{{ title }}</h1>
-      {% if lead %}
-      <p class="lead">{{ lead }}</p>
-      {% endif %}
-
-      {{ content | safe }}
-    </article>
-  </main>
-
-  <footer class="site-footer">
-    <p>Vilmer Dahlqvist · Handkodad HTML/CSS &amp; Eleventy · Driftsatt på Cloudflare.</p>
-  </footer>
-</body>
-</html>
+  {{ content | safe }}
+</article>

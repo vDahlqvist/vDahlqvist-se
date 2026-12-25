@@ -1,30 +1,36 @@
 ---
+layout: base.njk
 title: Build notes
 ---
-<!doctype html>
-<html lang="sv">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }} – Vilmer Dahlqvist</title>
-  <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
-  <header>
-    <nav><a href="/">← Start</a></nav>
-    <h1>Build notes</h1>
-  </header>
-  <main>
-    <ul>
-      {% for post in collections.posts | reverse %}
-        <li>
-          <a href="{{ post.url }}">{{ post.data.title }}</a>
-          <small>({{ post.date.toISOString().slice(0, 10) }})</small>
-        </li>
-      {% else %}
-        <li>Inga publicerade inlägg ännu.</li>
-      {% endfor %}
-    </ul>
-  </main>
-</body>
-</html>
+{# Full archive of published posts, newest first #}
+<section aria-labelledby="posts-heading">
+  <h1 id="posts-heading">{{ title }}</h1>
+
+  <ul class="post-list">
+    {% for post in collections.posts | reverse %}
+      {% set topics = post.data.tags | topicTags %}
+      <li class="post-item">
+        <article>
+          <p class="post-meta">
+            <time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+          </p>
+          <h2 class="post-title">
+            <a href="{{ post.url }}">{{ post.data.title }}</a>
+          </h2>
+          {% if post.data.summary %}
+            <p class="post-summary">{{ post.data.summary }}</p>
+          {% endif %}
+          {% if topics.length %}
+            <ul class="tag-list" aria-label="Ämnen">
+              {% for tag in topics %}
+                <li>{{ tag }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </article>
+      </li>
+    {% else %}
+      <li class="post-empty">Inga publicerade inlägg ännu.</li>
+    {% endfor %}
+  </ul>
+</section>

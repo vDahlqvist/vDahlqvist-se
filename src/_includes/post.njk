@@ -1,19 +1,25 @@
-<!doctype html>
-<html lang="sv">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }} – Vilmer Dahlqvist</title>
-  <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
-  <header>
-    <nav><a href="/">Start</a> · <a href="/blogg/">Build notes</a></nav>
+---
+layout: base.njk
+---
+{# Blog post layout (default for src/posts/ via posts.json) #}
+{% set topics = tags | topicTags %}
+<article>
+  <header class="article-header">
+    <p class="post-meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | isoDate }}</time>
+    </p>
     <h1>{{ title }}</h1>
-    <p><time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date.toISOString().slice(0, 10) }}</time></p>
+    {% if summary %}
+      <p class="lead">{{ summary }}</p>
+    {% endif %}
+    {% if topics.length %}
+      <ul class="tag-list" aria-label="Ämnen">
+        {% for tag in topics %}
+          <li>{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   </header>
-  <main>
-    {{ content | safe }}
-  </main>
-</body>
-</html>
+
+  {{ content | safe }}
+</article>
