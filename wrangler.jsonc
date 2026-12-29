@@ -1,4 +1,5 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "vdahlqvist-se",
   "compatibility_date": "2026-12-17",
   "observability": {
